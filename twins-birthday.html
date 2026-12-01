@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Ihssan &amp; Iqbal</title>
+<style>
+:root{--bg:#fff4f7;--card:#ffffff;--text:#3a2230;--muted:#8a6577;--a:#e8456b;--b:#7c5cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1220;--card:#2a1a2e;--text:#fbeaf1;--muted:#c9a5b8;--a:#ff6b8f;--b:#a08bff}}
+:root[data-theme="dark"]{--bg:#1d1220;--card:#2a1a2e;--text:#fbeaf1;--muted:#c9a5b8;--a:#ff6b8f;--b:#a08bff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;text-align:center;overflow-x:hidden}
+h1{font-size:clamp(1.6rem,6vw,2.6rem);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 28px;font-style:italic}
+.stage{display:flex;gap:16px;justify-content:center;align-items:stretch;width:100%;max-width:640px;transition:gap .9s ease}
+.card{flex:1;background:var(--card);border-radius:20px;padding:26px 16px;box-shadow:0 8px 28px rgba(0,0,0,.12);transition:transform .9s ease,opacity .6s ease}
+.card h2{margin:0 0 4px;font-size:1.8rem}
+.card.a h2{color:var(--a)}.card.b h2{color:var(--b)}
+.ar{font-size:1.1rem;color:var(--muted);margin:0 0 10px}
+.mean{font-size:.98rem;line-height:1.5;margin:0}
+.stage.joined{gap:0}
+.stage.joined .a{transform:translateX(12px) rotate(-4deg)}
+.stage.joined .b{transform:translateX(-12px) rotate(4deg)}
+button{margin-top:28px;font:inherit;font-size:1.1rem;padding:14px 28px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--a),var(--b));color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+button:active{transform:scale(.97)}
+.final{max-height:0;opacity:0;overflow:hidden;transition:all .9s ease .5s;max-width:520px}
+.final.show{max-height:600px;opacity:1;margin-top:26px}
+.heart{font-size:3.5rem;animation:beat 1.1s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.final p{line-height:1.6;font-size:1.1rem}
+.sign{color:var(--muted);font-style:italic}
+.conf{position:fixed;top:-30px;font-size:1.6rem;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}
+@media (max-width:420px){.stage{flex-direction:column}.stage.joined .a,.stage.joined .b{transform:none}}
+</style>
+</head>
+<body>
+<h1>Two of a kind ✨</h1>
+<p class="sub">A little surprise for you both…</p>
+
+<div class="stage" id="stage">
+  <div class="card a">
+    <h2>Ihssan</h2>
+    <p class="ar">إحسان</p>
+    <p class="mean">Excellence, kindness, and doing everything beautifully.</p>
+  </div>
+  <div class="card b">
+    <h2>Iqbal</h2>
+    <p class="ar">إقبال</p>
+    <p class="mean">Good fortune, prosperity, and a bright future coming your way.</p>
+  </div>
+</div>
+
+<button id="btn">Tap to bring them together 💫</button>
+
+<div class="final" id="final">
+  <div class="heart">💖</div>
+  <h1>Happy Birthday, Ihssan &amp; Iqbal!</h1>
+  <p>Two names, two beautiful hearts, one unbreakable bond. May this year bring you both kindness, good fortune, and everything you wish for.</p>
+  <p class="sign">With love, Oussama 🎂</p>
+</div>
+
+<script>
+var btn=document.getElementById('btn');
+btn.addEventListener('click',function(){
+  document.getElementById('stage').classList.add('joined');
+  document.getElementById('final').classList.add('show');
+  btn.style.display='none';
+  var e=['🎉','💖','✨','🎈','🌸','🎂','⭐'];
+  for(var i=0;i<60;i++){
+    var s=document.createElement('span');
+    s.className='conf';
+    s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(3+Math.random()*3)+'s';
+    s.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(s);
+    setTimeout(function(x){x.remove()},8000,s);
+  }
+});
+</script>
+</body>
+</html>
